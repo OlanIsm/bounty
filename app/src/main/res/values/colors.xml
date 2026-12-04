@@ -23,6 +23,8 @@
     <color name="bounty_orange_hero">#EA580C</color>
     <color name="bounty_gold_bg">#FEF3C7</color>
     <color name="bounty_gold_text">#B45309</color>
+    <color name="detail_reward_surface">@color/bounty_gold_bg</color>
+    <color name="detail_reward_text">@color/bounty_secondary</color>
 
     <!-- Success & Verification -->
     <color name="bounty_tertiary">#006C49</color>
@@ -49,6 +51,7 @@
     <color name="bounty_outline_variant">#C7C4D7</color>
     <color name="create_field_accent">@color/bounty_primary</color>
     <color name="create_field_error">@color/bounty_error</color>
+    <color name="create_field_outline">@color/bounty_outline</color>
 
     <!-- Error -->
     <color name="bounty_error">#BA1A1A</color>

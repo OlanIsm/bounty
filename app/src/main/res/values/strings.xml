@@ -20,6 +20,8 @@
     <string name="challenge_load_error">Challenge gagal dimuat. Coba lagi.</string>
     <string name="retry_action">Coba lagi</string>
     <string name="challenge_detail_title">Detail challenge</string>
+    <string name="detail_creator_label">Dibuat oleh</string>
+    <string name="detail_instructions">Misi dan instruksi</string>
     <string name="view_challenge">Lihat challenge</string>
     <string name="demo_reward">Reward demo - bukan uang asli</string>
     <string name="rupiah_amount">Rp%1$s</string>

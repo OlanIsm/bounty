@@ -15,6 +15,9 @@
     <color name="bounty_outline_variant">#464554</color>
     <color name="create_field_accent">@color/bounty_primary_fixed_dim</color>
     <color name="create_field_error">#FFB4AB</color>
+    <color name="create_field_outline">#8890A4</color>
+    <color name="detail_reward_surface">#4E2E00</color>
+    <color name="detail_reward_text">@color/bounty_secondary_fixed</color>
 
     <!-- Status Badges Dark -->
     <color name="status_open_bg">#00452E</color>
