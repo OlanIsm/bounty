@@ -107,6 +107,27 @@
         <item name="hintTextColor">?attr/colorOnSurface</item>
     </style>
 
+    <style name="BountyCreateInput" parent="BountyTextInput">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColorHint">@color/bounty_text_secondary</item>
+        <item name="boxStrokeColor">@color/create_field_stroke</item>
+        <item name="boxStrokeErrorColor">@color/create_field_error</item>
+        <item name="hintTextColor">@color/create_field_accent</item>
+        <item name="helperTextTextColor">@color/bounty_text_secondary</item>
+        <item name="errorTextColor">@color/create_field_error</item>
+    </style>
+
+    <style name="BountyChallengePanel" parent="Widget.Material3.CardView.Outlined">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="cardCornerRadius">16dp</item>
+        <item name="cardElevation">0dp</item>
+        <item name="cardBackgroundColor">@color/bounty_surface</item>
+        <item name="strokeColor">@color/bounty_outline_variant</item>
+        <item name="strokeWidth">1dp</item>
+    </style>
+
     <style name="BountyScreen">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">match_parent</item>

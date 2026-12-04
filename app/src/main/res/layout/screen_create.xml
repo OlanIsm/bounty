@@ -1,207 +1,193 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/create_screen"
     style="@style/BountyScreen"
-    android:background="@drawable/bg_create_gradient">
+    android:background="@color/bounty_background"
+    android:clipToPadding="false"
+    android:paddingTop="0dp"
+    android:paddingBottom="0dp">
 
     <LinearLayout
         style="@style/BountyScreenContent"
-        android:paddingBottom="96dp">
+        android:paddingBottom="108dp">
 
-        <!-- Header Section with Title & Icon Accent -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:gravity="center_vertical">
+            android:paddingBottom="16dp">
+
+            <ImageView
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="@drawable/bg_reward"
+                android:backgroundTint="@color/bounty_primary_fixed"
+                android:contentDescription="@null"
+                android:importantForAccessibility="no"
+                android:padding="12dp"
+                android:src="@drawable/ic_target"
+                app:tint="@color/bounty_on_primary_fixed" />
 
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
                 android:layout_weight="1"
                 android:orientation="vertical">
 
                 <TextView
                     style="@style/BountyHeading"
-                    android:textSize="26sp"
-                    android:textStyle="bold"
-                    android:letterSpacing="-0.02"
-                    android:textColor="@color/bounty_text"
-                    android:text="@string/create_challenge_title" />
+                    android:accessibilityHeading="true"
+                    android:text="@string/create_challenge_title"
+                    android:textSize="24sp" />
 
                 <TextView
-                    style="@style/BountyBody"
+                    style="@style/BountyCaption"
                     android:layout_marginTop="4dp"
-                    android:textSize="14sp"
-                    android:textColor="@color/bounty_text_secondary"
                     android:text="@string/create_description" />
             </LinearLayout>
-
-            <!-- Decorative Create Icon Badge -->
-            <FrameLayout
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:layout_marginStart="12dp"
-                android:background="@drawable/bg_reward"
-                android:backgroundTint="@color/bounty_primary_fixed">
-
-                <ImageView
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
-                    android:layout_gravity="center"
-                    android:src="@drawable/ic_create"
-                    app:tint="@color/bounty_primary"
-                    android:contentDescription="@null"
-                    android:importantForAccessibility="no" />
-            </FrameLayout>
         </LinearLayout>
 
-        <!-- Main Form Card -->
-        <com.google.android.material.card.MaterialCardView
+        <LinearLayout
             android:id="@+id/create_form_card"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            app:cardCornerRadius="24dp"
-            app:cardElevation="2dp"
-            app:strokeWidth="1.2dp"
-            app:strokeColor="#204648D4"
-            app:cardBackgroundColor="@color/bounty_surface">
+            android:orientation="vertical">
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="22dp">
+            <com.google.android.material.card.MaterialCardView style="@style/BountyChallengePanel">
 
-                <!-- Title Input -->
-                <com.google.android.material.textfield.TextInputLayout
-                    android:id="@+id/create_title_layout"
-                    style="@style/BountyTextInput"
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    app:startIconDrawable="@drawable/ic_target"
-                    app:startIconTint="@color/bounty_primary"
-                    app:boxCornerRadiusTopStart="16dp"
-                    app:boxCornerRadiusTopEnd="16dp"
-                    app:boxCornerRadiusBottomStart="16dp"
-                    app:boxCornerRadiusBottomEnd="16dp"
-                    android:hint="@string/challenge_title_label">
+                    android:orientation="vertical"
+                    android:padding="16dp">
 
-                    <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/create_title_input"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:inputType="textCapSentences"
-                        android:singleLine="true"
-                        android:maxLength="100"
-                        android:textSize="15sp"
-                        android:imeOptions="actionNext" />
-                </com.google.android.material.textfield.TextInputLayout>
+                    <TextView
+                        style="@style/BountySection"
+                        android:accessibilityHeading="true"
+                        android:text="@string/create_mission_section"
+                        android:textSize="18sp" />
 
-                <!-- Description Input -->
-                <com.google.android.material.textfield.TextInputLayout
-                    android:id="@+id/create_description_layout"
-                    style="@style/BountyTextInput"
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/create_title_layout"
+                        style="@style/BountyCreateInput"
+                        android:layout_marginTop="12dp"
+                        android:hint="@string/challenge_title_label">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/create_title_input"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:imeOptions="actionNext"
+                            android:inputType="textCapSentences"
+                            android:maxLength="100"
+                            android:singleLine="true"
+                            android:textColor="@color/bounty_text"
+                            android:textSize="16sp" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/create_description_layout"
+                        style="@style/BountyCreateInput"
+                        android:layout_marginTop="12dp"
+                        android:hint="@string/challenge_description_label">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/create_description_input"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="top|start"
+                            android:inputType="textMultiLine|textCapSentences"
+                            android:maxLength="2000"
+                            android:minLines="3"
+                            android:textColor="@color/bounty_text"
+                            android:textSize="16sp" />
+                    </com.google.android.material.textfield.TextInputLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/BountyChallengePanel"
+                android:layout_marginTop="12dp">
+
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="18dp"
-                    app:boxCornerRadiusTopStart="16dp"
-                    app:boxCornerRadiusTopEnd="16dp"
-                    app:boxCornerRadiusBottomStart="16dp"
-                    app:boxCornerRadiusBottomEnd="16dp"
-                    android:hint="@string/challenge_description_label">
+                    android:orientation="vertical"
+                    android:padding="16dp">
 
-                    <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/create_description_input"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:inputType="textMultiLine|textCapSentences"
-                        android:minLines="4"
-                        android:maxLength="2000"
-                        android:textSize="14sp"
-                        android:gravity="top|start" />
-                </com.google.android.material.textfield.TextInputLayout>
+                    <TextView
+                        style="@style/BountySection"
+                        android:accessibilityHeading="true"
+                        android:text="@string/create_terms_section"
+                        android:textSize="18sp" />
 
-                <!-- Reward Input -->
-                <com.google.android.material.textfield.TextInputLayout
-                    android:id="@+id/create_reward_layout"
-                    style="@style/BountyTextInput"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="18dp"
-                    app:boxCornerRadiusTopStart="16dp"
-                    app:boxCornerRadiusTopEnd="16dp"
-                    app:boxCornerRadiusBottomStart="16dp"
-                    app:boxCornerRadiusBottomEnd="16dp"
-                    app:startIconDrawable="@drawable/ic_coin"
-                    app:startIconTint="@null"
-                    app:prefixText="Rp "
-                    android:hint="@string/challenge_reward_label"
-                    app:helperText="@string/reward_input_hint">
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/create_reward_layout"
+                        style="@style/BountyCreateInput"
+                        android:layout_marginTop="12dp"
+                        android:hint="@string/challenge_reward_label"
+                        app:helperText="@string/reward_input_hint"
+                        app:startIconDrawable="@drawable/ic_coin"
+                        app:startIconTint="@null">
 
-                    <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/create_reward_input"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:inputType="number"
-                        android:maxLength="20"
-                        android:singleLine="true"
-                        android:textSize="15sp"
-                        android:imeOptions="actionNext" />
-                </com.google.android.material.textfield.TextInputLayout>
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/create_reward_input"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:imeOptions="actionNext"
+                            android:inputType="number"
+                            android:maxLength="20"
+                            android:singleLine="true"
+                            android:textColor="@color/bounty_text"
+                            android:textSize="16sp" />
+                    </com.google.android.material.textfield.TextInputLayout>
 
-                <!-- Deadline Input -->
-                <com.google.android.material.textfield.TextInputLayout
-                    android:id="@+id/create_deadline_layout"
-                    style="@style/BountyTextInput"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="18dp"
-                    app:boxCornerRadiusTopStart="16dp"
-                    app:boxCornerRadiusTopEnd="16dp"
-                    app:boxCornerRadiusBottomStart="16dp"
-                    app:boxCornerRadiusBottomEnd="16dp"
-                    android:hint="@string/challenge_deadline_label"
-                    app:helperText="@string/deadline_input_hint"
-                    app:endIconMode="custom"
-                    app:errorIconDrawable="@null"
-                    app:endIconDrawable="@drawable/ic_calendar"
-                    app:endIconTint="@color/bounty_primary"
-                    app:endIconContentDescription="@string/choose_deadline">
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/create_deadline_layout"
+                        style="@style/BountyCreateInput"
+                        android:layout_marginTop="12dp"
+                        android:hint="@string/challenge_deadline_label"
+                        app:endIconContentDescription="@string/choose_deadline"
+                        app:endIconDrawable="@drawable/ic_calendar"
+                        app:endIconMode="custom"
+                        app:endIconTint="@color/create_field_accent"
+                        app:errorIconDrawable="@null"
+                        app:helperText="@string/deadline_input_hint">
 
-                    <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/create_deadline_input"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:inputType="date"
-                        android:maxLength="10"
-                        android:singleLine="true"
-                        android:textSize="15sp"
-                        android:imeOptions="actionDone" />
-                </com.google.android.material.textfield.TextInputLayout>
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/create_deadline_input"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:imeOptions="actionDone"
+                            android:inputType="date"
+                            android:maxLength="10"
+                            android:singleLine="true"
+                            android:textColor="@color/bounty_text"
+                            android:textSize="16sp" />
+                    </com.google.android.material.textfield.TextInputLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
 
-        <!-- Loading Indicator -->
         <com.google.android.material.progressindicator.LinearProgressIndicator
             android:id="@+id/publish_loading"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
+            android:layout_marginTop="16dp"
+            android:contentDescription="@string/publishing_challenge"
             android:indeterminate="true"
             android:visibility="gone"
-            android:contentDescription="@string/publishing_challenge" />
+            app:indicatorColor="@color/create_field_accent" />
 
-        <!-- High-Impact 3D Publish Button -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/publish_button"
             style="@style/BountyButton"
-            android:layout_marginTop="20dp"
-            android:minHeight="54dp"
-            android:textSize="16sp"
-            android:textStyle="bold"
-            android:text="@string/publish_action" />
+            android:layout_marginTop="16dp"
+            android:minHeight="56dp"
+            android:text="@string/publish_action"
+            android:textSize="16sp" />
     </LinearLayout>
 </ScrollView>

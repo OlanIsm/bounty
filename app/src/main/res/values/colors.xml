@@ -47,6 +47,8 @@
     <color name="bounty_text_secondary">#464554</color>
     <color name="bounty_outline">#767586</color>
     <color name="bounty_outline_variant">#C7C4D7</color>
+    <color name="create_field_accent">@color/bounty_primary</color>
+    <color name="create_field_error">@color/bounty_error</color>
 
     <!-- Error -->
     <color name="bounty_error">#BA1A1A</color>

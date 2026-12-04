@@ -2,6 +2,7 @@ package id.ac.binus.bounty.activities
 
 import android.app.DatePickerDialog
 import android.content.Intent
+import android.content.res.Configuration
 import android.os.Bundle
 import android.os.Parcelable
 import android.util.Log
@@ -283,7 +284,8 @@ class MainActivity : AppCompatActivity() {
         } else {
             toolbar.visibility = View.VISIBLE
             rootLayout?.setBackgroundResource(R.color.bounty_background)
-            insetsController.isAppearanceLightStatusBars = true
+            insetsController.isAppearanceLightStatusBars =
+                resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK != Configuration.UI_MODE_NIGHT_YES
         }
         selectedDestination = destination
         backToHome.isEnabled = destination != R.id.nav_home || tutorialController?.isActive == true

@@ -35,7 +35,9 @@
     <string name="create_first_challenge">Buat challenge pertama</string>
     <string name="my_challenges_description">Challenge yang kamu buat atau terima akan tampil di sini.</string>
     <string name="create_challenge_title">Buat challenge baru</string>
-    <string name="create_description">Tentukan tantangan dan tawarkan reward demo untuk hunter.</string>
+    <string name="create_description">Rancang misi yang ingin kamu kasih ke hunter.</string>
+    <string name="create_mission_section">Misi hunter</string>
+    <string name="create_terms_section">Reward dan batas waktu</string>
     <string name="challenge_title_label">Judul challenge</string>
     <string name="challenge_description_label">Deskripsi dan instruksi</string>
     <string name="challenge_reward_label">Reward demo (Rp)</string>
