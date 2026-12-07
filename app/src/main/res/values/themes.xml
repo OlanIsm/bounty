@@ -15,8 +15,15 @@
         <item name="colorOnTertiary">@color/white</item>
         <item name="colorTertiaryContainer">@color/bounty_tertiary_container</item>
         <item name="android:colorBackground">@color/bounty_background</item>
+        <item name="android:windowBackground">@color/bounty_background</item>
         <item name="colorSurface">@color/bounty_surface</item>
         <item name="colorOnSurface">@color/bounty_text</item>
+        <item name="colorOnSurfaceVariant">@color/bounty_text_secondary</item>
+        <item name="colorSurfaceContainerLowest">@color/bounty_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/bounty_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/bounty_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/bounty_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/bounty_surface_container_highest</item>
         <item name="colorOutline">@color/bounty_outline_variant</item>
         <item name="materialAlertDialogTheme">@style/BountyDialog</item>
         <item name="android:windowAnimationStyle">@style/BountyWindowAnimations</item>
@@ -76,7 +83,7 @@
 
     <style name="BountySecondaryButton" parent="BountyButton">
         <item name="backgroundTint">@color/bounty_surface_container_low</item>
-        <item name="android:textColor">@color/bounty_primary</item>
+        <item name="android:textColor">@color/create_field_accent</item>
         <item name="strokeColor">@color/bounty_primary_container</item>
         <item name="strokeWidth">1.5dp</item>
         <item name="elevation">0dp</item>

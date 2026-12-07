@@ -1,5 +1,6 @@
 package id.ac.binus.bounty.utils
 
+import android.content.res.Configuration
 import android.view.View
 import android.view.ViewGroup
 import androidx.activity.enableEdgeToEdge
@@ -10,9 +11,18 @@ import androidx.core.view.WindowInsetsControllerCompat
 import id.ac.binus.bounty.R
 
 object ScreenInsets {
+    private fun isNightMode(activity: AppCompatActivity): Boolean =
+        (activity.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
+            Configuration.UI_MODE_NIGHT_YES
+
     @JvmStatic
     fun apply(activity: AppCompatActivity) {
         activity.enableEdgeToEdge()
+        val lightBars = !isNightMode(activity)
+        WindowInsetsControllerCompat(activity.window, activity.window.decorView).apply {
+            isAppearanceLightStatusBars = lightBars
+            isAppearanceLightNavigationBars = lightBars
+        }
         val root = activity.findViewById<View>(R.id.main)
         val left = root.paddingLeft
         val top = root.paddingTop
@@ -36,7 +46,8 @@ object ScreenInsets {
     @JvmStatic
     fun applyMain(activity: AppCompatActivity, navCard: View, screenContent: View) {
         activity.enableEdgeToEdge()
-        WindowInsetsControllerCompat(activity.window, activity.window.decorView).isAppearanceLightNavigationBars = true
+        WindowInsetsControllerCompat(activity.window, activity.window.decorView).isAppearanceLightNavigationBars =
+            !isNightMode(activity)
         val root = activity.findViewById<View>(R.id.main)
         val left = root.paddingLeft
         val top = root.paddingTop
@@ -74,7 +85,8 @@ object ScreenInsets {
     @JvmStatic
     fun applyHeroEdgeToEdge(activity: AppCompatActivity, bottomTarget: View) {
         activity.enableEdgeToEdge()
-        WindowInsetsControllerCompat(activity.window, activity.window.decorView).isAppearanceLightNavigationBars = true
+        WindowInsetsControllerCompat(activity.window, activity.window.decorView).isAppearanceLightNavigationBars =
+            !isNightMode(activity)
         val root = activity.findViewById<View>(R.id.main)
         val left = root.paddingLeft
         val top = root.paddingTop

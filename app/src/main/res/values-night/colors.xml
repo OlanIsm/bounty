@@ -3,11 +3,18 @@
     <!-- Stitch Vibrant Kinetic M3 Dark Palette -->
     <color name="bounty_background">#131B2E</color>
     <color name="bounty_surface">#283044</color>
+    <color name="bounty_surface_dim">#1A2238</color>
     <color name="bounty_surface_container_lowest">#1A2238</color>
     <color name="bounty_surface_container_low">#202940</color>
     <color name="bounty_surface_container">#283044</color>
     <color name="bounty_surface_container_high">#323B52</color>
     <color name="bounty_surface_container_highest">#3D4660</color>
+
+    <color name="bounty_secondary">#FFB95F</color>
+    <color name="bounty_gold_bg">#4E2E00</color>
+    <color name="bounty_gold_text">#FFDDB8</color>
+    <color name="bounty_tertiary">#4EDEA3</color>
+    <color name="bounty_error">#FFB4AB</color>
 
     <color name="bounty_text">#FAF8FF</color>
     <color name="bounty_text_secondary">#C7C4D7</color>
