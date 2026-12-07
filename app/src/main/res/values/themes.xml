@@ -34,6 +34,7 @@
     <style name="Theme.Bounty.Splash" parent="Theme.Bounty">
         <item name="android:windowBackground">@color/bounty_primary</item>
         <item name="android:windowSplashScreenBackground" tools:targetApi="s">@color/bounty_primary</item>
+        <item name="android:windowSplashScreenAnimatedIcon" tools:targetApi="s">@drawable/ic_launcher_foreground</item>
     </style>
 
     <style name="BountyHeading">

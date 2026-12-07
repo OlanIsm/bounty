@@ -1,6 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="108dp" android:height="108dp"
-    android:viewportWidth="108" android:viewportHeight="108">
-    <path android:fillColor="#202020" android:pathData="M39,32H69V45C69,54 63,61 57,63V70H66V76H42V70H51V63C45,61 39,54 39,45ZM39,37H31V45C31,53 35,58 43,60L46,54C40,53 37,50 37,45V43H39ZM69,37H77V45C77,53 73,58 65,60L62,54C68,53 71,50 71,45V43H69Z" />
-</vector>
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/mascot_confirmed"
+    android:inset="18%" />
