@@ -64,13 +64,15 @@
 
                     <com.google.android.material.card.MaterialCardView
                         style="@style/BountyChallengePanel"
-                        app:cardBackgroundColor="@color/bounty_surface_container_low">
+                        app:cardCornerRadius="20dp"
+                        app:cardBackgroundColor="@color/bounty_surface"
+                        app:strokeColor="@color/bounty_surface_container_high">
 
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:orientation="vertical"
-                            android:padding="16dp">
+                            android:padding="18dp">
 
                             <LinearLayout
                                 android:layout_width="match_parent"
@@ -79,13 +81,13 @@
                                 android:orientation="horizontal">
 
                                 <ImageView
-                                    android:layout_width="44dp"
-                                    android:layout_height="44dp"
+                                    android:layout_width="40dp"
+                                    android:layout_height="40dp"
                                     android:background="@drawable/bg_reward"
                                     android:backgroundTint="@color/bounty_primary_fixed"
                                     android:contentDescription="@null"
                                     android:importantForAccessibility="no"
-                                    android:padding="10dp"
+                                    android:padding="9dp"
                                     android:src="@drawable/ic_target"
                                     app:tint="@color/bounty_on_primary_fixed" />
 
@@ -103,54 +105,60 @@
                             <TextView
                                 android:id="@+id/challenge_title"
                                 style="@style/BountyHeading"
-                                android:layout_marginTop="12dp"
+                                android:layout_marginTop="14dp"
+                                android:textSize="24sp"
                                 android:accessibilityHeading="true"
                                 android:breakStrategy="high_quality" />
 
-                            <com.google.android.material.card.MaterialCardView
-                                style="@style/BountyChallengePanel"
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
                                 android:layout_marginTop="16dp"
-                                app:cardBackgroundColor="@color/detail_reward_surface"
-                                app:strokeWidth="0dp">
+                                android:background="@drawable/bg_balance_card"
+                                android:backgroundTint="@color/bounty_surface_container_low"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal"
+                                android:paddingHorizontal="14dp"
+                                android:paddingVertical="14dp">
+
+                                <ImageView
+                                    android:layout_width="42dp"
+                                    android:layout_height="42dp"
+                                    android:background="@drawable/bg_reward"
+                                    android:backgroundTint="@color/bounty_primary_fixed"
+                                    android:contentDescription="@null"
+                                    android:importantForAccessibility="no"
+                                    android:padding="10dp"
+                                    android:src="@drawable/ic_trophy"
+                                    app:tint="@color/bounty_primary" />
 
                                 <LinearLayout
-                                    android:layout_width="match_parent"
+                                    android:layout_width="0dp"
                                     android:layout_height="wrap_content"
-                                    android:gravity="center_vertical"
-                                    android:orientation="horizontal"
-                                    android:padding="12dp">
+                                    android:layout_marginStart="12dp"
+                                    android:layout_weight="1"
+                                    android:orientation="vertical">
 
-                                    <ImageView
-                                        android:layout_width="44dp"
-                                        android:layout_height="44dp"
-                                        android:background="@drawable/bg_reward"
-                                        android:backgroundTint="@color/bounty_secondary_fixed"
-                                        android:contentDescription="@null"
-                                        android:importantForAccessibility="no"
-                                        android:padding="10dp"
-                                        android:src="@drawable/ic_trophy"
-                                        app:tint="@color/bounty_on_secondary_fixed" />
+                                    <TextView
+                                        android:id="@+id/challenge_reward"
+                                        style="@style/BountySection"
+                                        android:textColor="@color/bounty_text"
+                                        android:textSize="28sp"
+                                        android:letterSpacing="-0.02" />
 
-                                    <LinearLayout
-                                        android:layout_width="0dp"
-                                        android:layout_height="wrap_content"
-                                        android:layout_marginStart="12dp"
-                                        android:layout_weight="1"
-                                        android:orientation="vertical">
-
-                                        <TextView
-                                            android:id="@+id/challenge_reward"
-                                            style="@style/BountySection"
-                                            android:textColor="@color/detail_reward_text"
-                                            android:textSize="24sp" />
-
-                                        <TextView
-                                            style="@style/BountyCaption"
-                                            android:text="@string/demo_reward"
-                                            android:textColor="@color/detail_reward_text" />
-                                    </LinearLayout>
+                                    <TextView
+                                        style="@style/BountyCaption"
+                                        android:textSize="12sp"
+                                        android:text="@string/demo_reward"
+                                        android:textColor="@color/bounty_text_secondary" />
                                 </LinearLayout>
-                            </com.google.android.material.card.MaterialCardView>
+                            </LinearLayout>
+
+                            <View
+                                android:layout_width="match_parent"
+                                android:layout_height="1dp"
+                                android:layout_marginTop="16dp"
+                                android:background="@color/bounty_surface_container" />
 
                             <LinearLayout
                                 android:layout_width="match_parent"
@@ -213,26 +221,29 @@
 
                     <com.google.android.material.card.MaterialCardView
                         style="@style/BountyChallengePanel"
-                        android:layout_marginTop="12dp">
+                        android:layout_marginTop="14dp"
+                        app:cardCornerRadius="20dp"
+                        app:strokeColor="@color/bounty_surface_container_high">
 
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:orientation="vertical"
-                            android:padding="16dp">
+                            android:padding="18dp">
 
                             <TextView
                                 style="@style/BountySection"
                                 android:accessibilityHeading="true"
                                 android:text="@string/detail_instructions"
-                                android:textSize="18sp" />
+                                android:textSize="17sp" />
 
                             <TextView
                                 android:id="@+id/challenge_description"
                                 style="@style/BountyBody"
                                 android:layout_marginTop="8dp"
                                 android:lineSpacingExtra="4dp"
-                                android:textSize="16sp" />
+                                android:textColor="@color/bounty_text_secondary"
+                                android:textSize="15sp" />
                         </LinearLayout>
                     </com.google.android.material.card.MaterialCardView>
 
@@ -251,7 +262,9 @@
                         android:id="@+id/accept_message"
                         style="@style/BountyCaption"
                         android:layout_marginTop="16dp"
-                        android:layout_marginBottom="8dp" />
+                        android:layout_marginBottom="10dp"
+                        android:paddingHorizontal="4dp"
+                        android:textSize="13sp" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/submit_proof_button"
