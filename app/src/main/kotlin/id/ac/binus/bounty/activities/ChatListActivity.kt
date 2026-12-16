@@ -74,37 +74,40 @@ class ChatListActivity : AppCompatActivity() {
         val user = SessionManager(this).getCurrentUser() ?: return
         FirebaseSocialRepository.syncFriendsFromCloud(this, user.id) { friends ->
             if (isDestroyed || isFinishing) return@syncFriendsFromCloud
-            val threads = FirebaseSocialRepository.buildChatThreads(this, user.id, friends)
-            findViewById<TextView>(R.id.chat_list_count_title).text =
-                "${threads.size} Percakapan Teman"
-            findViewById<TextView>(R.id.chat_pill_count).text = threads.size.toString()
+            FirebaseSocialRepository.loadChatThreads(this, user.id, friends) { threads ->
+                if (isDestroyed || isFinishing) return@loadChatThreads
+                findViewById<TextView>(R.id.chat_list_count_title).text =
+                    "${threads.size} Percakapan Teman"
+                findViewById<TextView>(R.id.chat_pill_count).text = threads.size.toString()
 
-            val contactsContainer = findViewById<LinearLayout>(R.id.chat_contacts_container)
-            contactsContainer.removeAllViews()
-            val inflater = LayoutInflater.from(this)
-            friends.forEach { friend ->
-                val chip = inflater.inflate(R.layout.item_chat_contact, contactsContainer, false)
-                chip.findViewById<TextView>(R.id.contact_name).text = friend.name.substringBefore(" ")
-                val avatar = chip.findViewById<ImageView>(R.id.contact_avatar)
-                Glide.with(avatar)
-                    .load(friend.avatarUrl)
-                    .placeholder(R.drawable.ic_avatar)
-                    .error(R.drawable.ic_avatar)
-                    .circleCrop()
-                    .into(avatar)
-                ViewMotion.applySpringPress(chip) { openChatRoom(friend) }
-                contactsContainer.addView(chip)
-            }
+                val contactsContainer = findViewById<LinearLayout>(R.id.chat_contacts_container)
+                contactsContainer.removeAllViews()
+                val inflater = LayoutInflater.from(this)
+                val contacts = if (friends.isNotEmpty()) friends else threads.map { it.friend }
+                contacts.forEach { friend ->
+                    val chip = inflater.inflate(R.layout.item_chat_contact, contactsContainer, false)
+                    chip.findViewById<TextView>(R.id.contact_name).text = friend.name.substringBefore(" ")
+                    val avatar = chip.findViewById<ImageView>(R.id.contact_avatar)
+                    Glide.with(avatar)
+                        .load(friend.avatarUrl)
+                        .placeholder(R.drawable.ic_avatar)
+                        .error(R.drawable.ic_avatar)
+                        .circleCrop()
+                        .into(avatar)
+                    ViewMotion.applySpringPress(chip) { openChatRoom(friend) }
+                    contactsContainer.addView(chip)
+                }
 
-            threadAdapter.submit(threads)
-            val emptyView = findViewById<View>(R.id.chat_list_empty)
-            val listView = findViewById<View>(R.id.chat_threads_list)
-            if (threads.isEmpty()) {
-                emptyView.visibility = View.VISIBLE
-                listView.visibility = View.GONE
-            } else {
-                emptyView.visibility = View.GONE
-                listView.visibility = View.VISIBLE
+                threadAdapter.submit(threads)
+                val emptyView = findViewById<View>(R.id.chat_list_empty)
+                val listView = findViewById<View>(R.id.chat_threads_list)
+                if (threads.isEmpty()) {
+                    emptyView.visibility = View.VISIBLE
+                    listView.visibility = View.GONE
+                } else {
+                    emptyView.visibility = View.GONE
+                    listView.visibility = View.VISIBLE
+                }
             }
         }
     }

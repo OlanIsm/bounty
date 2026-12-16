@@ -57,6 +57,7 @@ class ChallengeDetailActivity : AppCompatActivity() {
             val challenge = currentChallenge ?: return@applySpringPress
             if (!acceptBtn.isEnabled || user == null) return@applySpringPress
             val isHunter = challenge.status == Challenge.ACCEPTED && challenge.participantId == user.id
+            val isCreatorWithHunter = challenge.status == Challenge.ACCEPTED && challenge.creatorId == user.id && challenge.participantId != null
             val data = Bundle().apply {
                 putString("challenge", challenge.cloudId)
                 putString("actor", user.id)
@@ -66,6 +67,12 @@ class ChallengeDetailActivity : AppCompatActivity() {
                     supportFragmentManager, "confirm_cancel", getString(R.string.confirm_cancel_title),
                     getString(R.string.confirm_cancel_message),
                     getString(R.string.cancel_challenge_action), data
+                )
+            } else if (isCreatorWithHunter) {
+                ActionConfirmation.show(
+                    supportFragmentManager, "confirm_cancel", getString(R.string.confirm_reject_hunter_title),
+                    getString(R.string.confirm_reject_hunter_message, challenge.participantName.orEmpty()),
+                    getString(R.string.reject_hunter_action), data
                 )
             } else {
                 ActionConfirmation.show(
@@ -92,6 +99,7 @@ class ChallengeDetailActivity : AppCompatActivity() {
                     AcceptModel.SAVED -> R.string.challenge_accepted
                     AcceptModel.CANCELED -> R.string.challenge_canceled
                     AcceptModel.UNAVAILABLE -> R.string.accept_unavailable
+                    AcceptModel.CANCEL_ERROR -> R.string.cancel_error
                     else -> R.string.accept_error
                 }
                 if (state == AcceptModel.SAVED) {
@@ -222,12 +230,22 @@ class ChallengeDetailActivity : AppCompatActivity() {
         val own = challenge != null && user != null && challenge.creatorId == user.id
         val available = challenge != null && challenge.status == Challenge.OPEN && challenge.participantId == null
         val isHunter = challenge != null && user != null && challenge.status == Challenge.ACCEPTED && user.id == challenge.participantId
+        val isCreatorWithHunter = own && challenge?.status == Challenge.ACCEPTED && challenge.participantId != null
 
         if (isHunter) {
+            button.visibility = View.VISIBLE
             button.isEnabled = !canceling
             button.setBackgroundResource(R.drawable.bg_btn_duolingo_3d_red)
             button.setText(if (canceling) R.string.canceling_challenge else R.string.cancel_challenge_action)
+        } else if (isCreatorWithHunter) {
+            button.visibility = View.VISIBLE
+            button.isEnabled = !canceling
+            button.setBackgroundResource(R.drawable.bg_btn_duolingo_3d_red)
+            button.setText(if (canceling) R.string.canceling_challenge else R.string.reject_hunter_action)
+        } else if (own || challenge?.status == Challenge.SUBMITTED || challenge?.status == Challenge.COMPLETED) {
+            button.visibility = View.GONE
         } else {
+            button.visibility = View.VISIBLE
             button.setBackgroundResource(R.drawable.bg_btn_duolingo_3d_primary)
             button.isEnabled = user != null && available && !own && !saving
             button.setText(if (saving) R.string.accepting_challenge else R.string.accept_action)
@@ -248,10 +266,17 @@ class ChallengeDetailActivity : AppCompatActivity() {
             )
         }
         val message = findViewById<TextView>(R.id.accept_message)
-        message.text = if (challenge?.participantId != null) {
-            getString(R.string.accept_hunter, challenge.participantName)
-        } else {
-            getString(if (own) R.string.accept_own else if (available) R.string.accept_ready else R.string.accept_unavailable)
+        message.text = when {
+            own && challenge?.status == Challenge.ACCEPTED && challenge.participantId != null ->
+                getString(R.string.accept_hunter_waiting_proof, challenge.participantName)
+            own && challenge?.status == Challenge.SUBMITTED && challenge.participantId != null ->
+                getString(R.string.accept_hunter_ready_review, challenge.participantName)
+            !own && challenge?.status == Challenge.SUBMITTED && user?.id == challenge.participantId ->
+                getString(R.string.accept_self_waiting_review)
+            challenge?.participantId != null ->
+                getString(R.string.accept_hunter, challenge.participantName)
+            else ->
+                getString(if (own) R.string.accept_own else if (available) R.string.accept_ready else R.string.accept_unavailable)
         }
     }
 
@@ -286,7 +311,7 @@ class ChallengeDetailActivity : AppCompatActivity() {
                 result.onSuccess { state.value = if (it) CANCELED else UNAVAILABLE }
                     .onFailure { error ->
                         Log.e("BountyAccept", "Unable to cancel challenge", error)
-                        state.value = ERROR
+                        state.value = CANCEL_ERROR
                     }
             }
         }
@@ -299,6 +324,7 @@ class ChallengeDetailActivity : AppCompatActivity() {
             const val ERROR = 4
             const val CANCELING = 5
             const val CANCELED = 6
+            const val CANCEL_ERROR = 7
         }
     }
 

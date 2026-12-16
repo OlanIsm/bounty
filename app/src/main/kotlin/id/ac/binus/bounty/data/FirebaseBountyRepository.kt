@@ -83,8 +83,10 @@ object FirebaseBountyRepository {
         val reference = challenges.document(id)
         firestore.runTransaction { transaction ->
             val snapshot = transaction.get(reference)
+            val isParticipant = snapshot.getString("participantId") == uid
+            val isCreator = snapshot.getString("creatorId") == uid
             if (!snapshot.exists() || snapshot.getString("status") != Challenge.ACCEPTED ||
-                snapshot.getString("participantId") != uid
+                (!isParticipant && !isCreator)
             ) return@runTransaction false
             transaction.update(reference, mapOf(
                 "status" to Challenge.OPEN,

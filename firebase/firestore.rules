@@ -104,6 +104,16 @@ service cloud.firestore {
           && request.resource.data.participantName == get(/databases/$(database)/documents/users/$(request.auth.uid)).data.displayName)
         ||
         (resource.data.status == 'ACCEPTED'
+          && (resource.data.participantId == request.auth.uid
+            || resource.data.creatorId == request.auth.uid)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'status', 'participantId', 'participantName'
+          ])
+          && request.resource.data.status == 'OPEN'
+          && request.resource.data.participantId == null
+          && request.resource.data.participantName == null)
+        ||
+        (resource.data.status == 'ACCEPTED'
           && resource.data.participantId == request.auth.uid
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'latestProofId'])
           && request.resource.data.status == 'SUBMITTED'

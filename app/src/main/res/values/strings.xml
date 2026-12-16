@@ -142,10 +142,17 @@
     <string name="profile_setting_about_desc">Bounty v1.0.0 MVP • Kursus Android</string>
     <string name="profile_action_saved">Pengaturan berhasil diperbarui.</string>
     <string name="cancel_challenge_action">Batal Terima Tantangan</string>
+    <string name="reject_hunter_action">Tolak Hunter</string>
     <string name="canceling_challenge">Membatalkan tantangan&#8230;</string>
-    <string name="challenge_canceled">Tantangan berhasil dibatalkan.</string>
-    <string name="confirm_cancel_title">Are you sure?</string>
+    <string name="challenge_canceled">Tantangan berhasil dikembalikan ke OPEN.</string>
+    <string name="cancel_error">Gagal membatalkan challenge. Coba lagi.</string>
+    <string name="confirm_cancel_title">Batalkan tantangan?</string>
     <string name="confirm_cancel_message">Yakin ingin membatalkan tantangan ini? Status akan kembali terbuka untuk hunter lain.</string>
+    <string name="confirm_reject_hunter_title">Tolak hunter ini?</string>
+    <string name="confirm_reject_hunter_message">Yakin ingin menolak %1$s dari tantangan ini? Status akan kembali terbuka (OPEN) untuk hunter lain.</string>
+    <string name="accept_hunter_waiting_proof">Hunter: %1$s — Menunggu hunter mengirim bukti sebelum bisa di-Approve / Reject.</string>
+    <string name="accept_hunter_ready_review">Hunter: %1$s — Bukti sudah dikirim! Ketuk Review proof untuk Approve atau Reject.</string>
+    <string name="accept_self_waiting_review">Bukti sudah kamu kirim. Menunggu review dari pembuat challenge.</string>
 
     <!-- Social Portfolio, Friends & Chat -->
     <string name="profile_settings_sheet_title">Pengaturan Akun</string>

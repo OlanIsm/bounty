@@ -2,6 +2,7 @@ package id.ac.binus.bounty.data
 
 import android.content.Context
 import android.util.Log
+import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FieldValue
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.ListenerRegistration
@@ -48,9 +49,13 @@ object FirebaseSocialRepository {
     fun chatRoomId(uidA: String, uidB: String): String =
         if (uidA <= uidB) "${uidA}_${uidB}" else "${uidB}_${uidA}"
 
+    private fun currentUidKey(): String = FirebaseAuth.getInstance().currentUser?.uid ?: "guest"
+    private fun followedIdsKey(): String = "${KEY_FOLLOWED_IDS}_${currentUidKey()}"
+    private fun friendProfilesKey(): String = "${KEY_FRIEND_PROFILES}_${currentUidKey()}"
+
     fun getFollowedIds(context: Context): Set<String> {
         val prefs = context.getSharedPreferences(PREFS_FOLLOWS, Context.MODE_PRIVATE)
-        return prefs.getStringSet(KEY_FOLLOWED_IDS, emptySet())?.toSet() ?: emptySet()
+        return prefs.getStringSet(followedIdsKey(), emptySet())?.toSet() ?: emptySet()
     }
 
     fun isFriend(context: Context, targetId: String): Boolean =
@@ -58,7 +63,7 @@ object FirebaseSocialRepository {
 
     fun getSavedFriends(context: Context): List<SocialUser> {
         val prefs = context.getSharedPreferences(PREFS_FOLLOWS, Context.MODE_PRIVATE)
-        val raw = prefs.getString(KEY_FRIEND_PROFILES, null) ?: return emptyList()
+        val raw = prefs.getString(friendProfilesKey(), null) ?: return emptyList()
         return try {
             val type = object : TypeToken<List<SocialUser>>() {}.type
             gson.fromJson<List<SocialUser>>(raw, type) ?: emptyList()
@@ -78,8 +83,8 @@ object FirebaseSocialRepository {
             ids.remove(user.id)
         }
         prefs.edit()
-            .putStringSet(KEY_FOLLOWED_IDS, ids)
-            .putString(KEY_FRIEND_PROFILES, gson.toJson(list))
+            .putStringSet(followedIdsKey(), ids)
+            .putString(friendProfilesKey(), gson.toJson(list))
             .apply()
     }
 
@@ -135,8 +140,8 @@ object FirebaseSocialRepository {
                     val merged = mergedMap.values.toList()
                     val mergedIds = getFollowedIds(context) + merged.map { it.id }
                     prefs.edit()
-                        .putStringSet(KEY_FOLLOWED_IDS, mergedIds)
-                        .putString(KEY_FRIEND_PROFILES, gson.toJson(merged))
+                        .putStringSet(followedIdsKey(), mergedIds)
+                        .putString(friendProfilesKey(), gson.toJson(merged))
                         .apply()
                     onDone(merged)
                 } else {
@@ -299,6 +304,8 @@ object FirebaseSocialRepository {
         roomRef.set(
             mapOf(
                 "participants" to listOf(currentUser.id, friend.id),
+                "participantNames" to mapOf(currentUser.id to currentUser.name, friend.id to friend.name),
+                "participantAvatars" to mapOf(currentUser.id to currentUser.avatarUrl, friend.id to friend.avatarUrl),
                 "lastMessage" to trimmed,
                 "updatedAt" to FieldValue.serverTimestamp()
             )
@@ -316,6 +323,47 @@ object FirebaseSocialRepository {
         ).addOnFailureListener {
             Log.w("BountyChat", "Chat message cloud sync skipped: ${it.message}")
         }
+    }
+
+    fun loadChatThreads(
+        context: Context,
+        currentUid: String,
+        friends: List<SocialUser>,
+        onDone: (List<ChatThread>) -> Unit
+    ) {
+        val merged = LinkedHashMap<String, ChatThread>()
+        buildChatThreads(context, currentUid, friends).forEach { merged[it.friend.id] = it }
+        firestore.collection("chats")
+            .whereArrayContains("participants", currentUid)
+            .get()
+            .addOnSuccessListener { snap ->
+                snap.documents.forEach { doc ->
+                    val participants = doc.get("participants") as? List<*> ?: return@forEach
+                    val otherId = participants.firstOrNull { it is String && it != currentUid } as? String
+                        ?: return@forEach
+                    val names = doc.get("participantNames") as? Map<*, *>
+                    val avatars = doc.get("participantAvatars") as? Map<*, *>
+                    val existing = merged[otherId]
+                    val friend = existing?.friend ?: SocialUser(
+                        id = otherId,
+                        name = (names?.get(otherId) as? String)?.ifBlank { null } ?: "Teman Bounty",
+                        avatarUrl = (avatars?.get(otherId) as? String).orEmpty()
+                    )
+                    val cloudLastMsg = doc.getString("lastMessage").orEmpty()
+                    val cloudTime = doc.getTimestamp("updatedAt")?.toDate()?.time ?: 0L
+                    if (existing == null || cloudTime >= existing.lastTimestamp) {
+                        merged[otherId] = ChatThread(
+                            friend = friend,
+                            lastMessage = cloudLastMsg.ifBlank { existing?.lastMessage ?: "Mulai obrolan dengan ${friend.name}" },
+                            lastTimestamp = maxOf(cloudTime, existing?.lastTimestamp ?: 0L)
+                        )
+                    }
+                }
+                onDone(merged.values.sortedByDescending { it.lastTimestamp })
+            }
+            .addOnFailureListener {
+                onDone(merged.values.sortedByDescending { it.lastTimestamp })
+            }
     }
 
     fun buildChatThreads(context: Context, currentUid: String, friends: List<SocialUser>): List<ChatThread> {

@@ -181,13 +181,16 @@ class SubmitProofActivity : AppCompatActivity() {
     private fun submit() {
         if (!eligible || model.state.value != ProofModel.IDLE) return
         val user = SessionManager(this).getCurrentUser() ?: return
-        val image = imageUri ?: return
         val description = findViewById<TextInputEditText>(R.id.proof_description_input).text?.toString()?.trim().orEmpty()
         val valid = description.isNotEmpty() && description.length <= 2000
         findViewById<TextInputLayout>(R.id.proof_description_layout).error =
             if (valid) null else getString(R.string.proof_description_required)
-        if (imageUri == null) findViewById<TextView>(R.id.proof_photo_message).setText(R.string.proof_photo_required)
-        if (!valid || imageUri == null) return
+        val image = imageUri
+        if (image == null) {
+            findViewById<TextView>(R.id.proof_photo_message).setText(R.string.proof_photo_required)
+            Snackbar.make(findViewById(R.id.main), R.string.proof_photo_required, Snackbar.LENGTH_SHORT).show()
+        }
+        if (!valid || image == null) return
         val proof = Proof().apply {
             challengeCloudId = intent.getStringExtra(ChallengeDetailActivity.EXTRA_CLOUD_CHALLENGE_ID)
             hunterId = user.id
@@ -209,10 +212,10 @@ class SubmitProofActivity : AppCompatActivity() {
                     val imageData = compressProofImage(context, Uri.parse(proof.imageUri))
                     val challengeId = proof.challengeCloudId ?: throw IllegalArgumentException("Missing challenge ID")
                     FirebaseBountyRepository.submitProof(challengeId, proof, imageData) { result ->
-                        result.onSuccess { state.value = if (it) SAVED else UNAVAILABLE }
+                        result.onSuccess { state.postValue(if (it) SAVED else UNAVAILABLE) }
                             .onFailure { error ->
                                 Log.e("BountyProof", "Unable to submit proof", error)
-                                state.value = ERROR
+                                state.postValue(ERROR)
                             }
                     }
                 } catch (error: Exception) {

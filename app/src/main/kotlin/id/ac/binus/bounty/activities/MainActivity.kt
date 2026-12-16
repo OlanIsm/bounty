@@ -464,7 +464,7 @@ class MainActivity : AppCompatActivity() {
                     homeHeaderAdapter?.let {
                         it.attemptedCount = attempted
                         it.createdCount = created
-                        it.leaderboardRank = if (rankIndex >= 0) rankIndex + 1 else 1
+                        it.leaderboardRank = if (rankIndex >= 0) rankIndex + 1 else 0
                         it.notifyItemChanged(0)
                     }
                 }
@@ -621,7 +621,7 @@ class MainActivity : AppCompatActivity() {
 
             root.findViewById<TextView>(R.id.stat_attempted_count)?.text = attemptedCount.toString()
             root.findViewById<TextView>(R.id.stat_created_count)?.text = createdCount.toString()
-            root.findViewById<TextView>(R.id.stat_leaderboard_rank)?.text = if (leaderboardRank > 0) "#$leaderboardRank" else "#1"
+            root.findViewById<TextView>(R.id.stat_leaderboard_rank)?.text = if (leaderboardRank > 0) "#$leaderboardRank" else "-"
 
             root.findViewById<View>(R.id.btn_home_search_friends)?.let {
                 ViewMotion.applySpringPress(it) { onSearchFriendsClick() }
@@ -1011,10 +1011,14 @@ class MainActivity : AppCompatActivity() {
             showToast("Profil tersinkronisasi dengan akun login.")
             dialog.dismiss()
         }
-        sheet.findViewById<com.google.android.material.switchmaterial.SwitchMaterial?>(R.id.switch_notifications)
-            ?.setOnCheckedChangeListener { _, isChecked ->
+        val prefs = getSharedPreferences("bounty_prefs", MODE_PRIVATE)
+        sheet.findViewById<com.google.android.material.switchmaterial.SwitchMaterial?>(R.id.switch_notifications)?.apply {
+            isChecked = prefs.getBoolean("notifications_enabled", true)
+            setOnCheckedChangeListener { _, isChecked ->
+                prefs.edit().putBoolean("notifications_enabled", isChecked).apply()
                 showToast(if (isChecked) "Notifikasi tantangan diaktifkan." else "Notifikasi tantangan dinonaktifkan.")
             }
+        }
         sheet.findViewById<View?>(R.id.menu_security)?.setOnClickListener {
             showToast("Akun terlindungi oleh autentikasi Firebase.")
             dialog.dismiss()
